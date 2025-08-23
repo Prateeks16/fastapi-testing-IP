@@ -19,7 +19,7 @@ def generate_questions_from_resume(
     if interview.created_by != current_user.id:
         raise HTTPException(status_code=403, detail="Not allowed to generate questions for this interview")
 
-    # 🔹 Call ML service (services/question_generator.py)
+    
     
     generated_questions = generate_resume_based_questions(Users.resume_text)
 
@@ -39,7 +39,7 @@ def generate_questions_from_resume(
     return saved_questions
 
 
-# ✅ Add a question
+
 @router.post("/{interview_id}/questions", response_model=QuestionOut)
 def add_question(
     interview_id: int,
@@ -48,7 +48,7 @@ def add_question(
     current_user=Depends(role_required(["recruiter"])),
     interview: Interview = Depends(get_interview_or_404)
 ):
-    # ownership check
+    
     if interview.created_by != current_user.id:
         raise HTTPException(status_code=403, detail="Not allowed to add questions to this interview")
 
@@ -65,7 +65,7 @@ def add_question(
     return new_question
 
 
-# ✅ Get all questions for an interview
+
 @router.get("/{interview_id}/questions", response_model=list[QuestionOut])
 def get_questions(
     interview_id: int,
@@ -76,7 +76,7 @@ def get_questions(
     return db.query(InterviewQuestions).filter(InterviewQuestions.interview_id == interview_id).all()
 
 
-# ✅ Update a question (PATCH style)
+
 @router.patch("/{interview_id}/questions/{question_id}", response_model=QuestionOut)
 def update_question(
     interview_id: int,
@@ -94,11 +94,10 @@ def update_question(
     if not question:
         raise HTTPException(status_code=404, detail="Question not found")
 
-    # ownership check
     if interview.created_by != current_user.id:
         raise HTTPException(status_code=403, detail="Not allowed to update questions for this interview")
 
-    # partial update
+
     if payload.question_text is not None:
         question.question_text = payload.question_text
     if payload.category is not None:
@@ -111,7 +110,7 @@ def update_question(
     return question
 
 
-# ✅ Delete a question
+
 @router.delete("/{interview_id}/questions/{question_id}")
 def delete_question(
     interview_id: int,
@@ -128,10 +127,11 @@ def delete_question(
     if not question:
         raise HTTPException(status_code=404, detail="Question not found")
 
-    # ownership check
+  
     if interview.created_by != current_user.id:
         raise HTTPException(status_code=403, detail="Not allowed to delete questions for this interview")
 
     db.delete(question)
     db.commit()
     return {"message": "Question deleted successfully"}
+
