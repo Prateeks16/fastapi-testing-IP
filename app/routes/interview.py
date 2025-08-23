@@ -79,14 +79,14 @@ def upload_resume(
     if not interview:
         raise HTTPException(status_code=404, detail="Invalid interview link")
 
-    # ✅ Extract text from resume (PDF/DOCX → plain text)
+   
     resume_text = extract_text_from_file(file)  
 
     interview.resume_text = resume_text
     db.commit()
     db.refresh(interview)
 
-    # ✅ Call ML service for question generation
+   
     
     questions = generate_resume_based_questions(resume_text)
 
@@ -102,3 +102,4 @@ def upload_resume(
 
     db.commit()
     return {"message": "Resume uploaded & questions generated successfully"}
+
