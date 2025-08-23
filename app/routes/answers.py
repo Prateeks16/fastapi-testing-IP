@@ -1,4 +1,3 @@
-# routes/answers.py
 from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.orm import Session
 from database.connection import get_db
@@ -13,8 +12,7 @@ class AnswerIn(BaseModel):
     session_id: int
     question_id: int
     answer_text: str | None = None
-    video_path: str  # or video_url if you prefer
-
+    video_path: str 
 @router.post("/")
 def submit_answer(
     payload: AnswerIn = Body(...),
@@ -45,3 +43,4 @@ def submit_answer(
     db.refresh(ans)
 
     return {"id": ans.id, "message": "Answer saved"}
+
