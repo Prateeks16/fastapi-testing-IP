@@ -3,9 +3,7 @@ from PyPDF2 import PdfReader
 from fastapi import UploadFile
 
 def extract_text_from_file(file: UploadFile) -> str:
-    """
-    Extract plain text from uploaded resume file (PDF or DOCX).
-    """
+   
     content = ""
 
     if file.filename.endswith(".pdf"):
@@ -17,3 +15,4 @@ def extract_text_from_file(file: UploadFile) -> str:
         raise ValueError("Unsupported file format. Please upload PDF or DOCX.")
 
     return content.strip()
+
