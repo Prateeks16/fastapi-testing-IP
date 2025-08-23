@@ -38,10 +38,7 @@ class MLClient:
         webhook_url: str,
         context: Dict[str, Any] | None = None,
     ) -> Dict[str, Any]:
-        """
-        Send answers (text/video_url) for scoring.
-        ML service will POST results to webhook_url.
-        """
+        
         payload = {
             "session_id": session_id,
             "answers": answers,
@@ -52,3 +49,4 @@ class MLClient:
             r = await client.post(f"{self.base_url}/evaluate/session", json=payload)
             r.raise_for_status()
             return r.json()
+
