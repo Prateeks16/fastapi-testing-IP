@@ -1,4 +1,3 @@
-# routes/evaluation.py
 from fastapi import APIRouter, Depends, HTTPException, Body, Request
 from sqlalchemy.orm import Session
 from database.connection import get_db
@@ -65,4 +64,5 @@ async def evaluation_webhook(
     db.add(pr)
     db.commit()
     return {"status": "saved"}
+
 
