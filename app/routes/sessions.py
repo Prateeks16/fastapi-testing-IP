@@ -1,4 +1,3 @@
-# routes/sessions.py
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from database.connection import get_db
@@ -61,3 +60,4 @@ def finish_session(
     db.commit()
     db.refresh(sess)
     return {"message": "Session finished", "session_id": sess.id}
+
