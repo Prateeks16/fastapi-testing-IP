@@ -27,7 +27,7 @@ async def trigger_evaluation(
     ]
 
     ml_url = os.getenv("ML_SERVICE_URL")
-    webhook_url = os.getenv("ML_WEBHOOK_URL")  # e.g. https://your-api.com/evaluation/webhook
+    webhook_url = os.getenv("ML_WEBHOOK_URL")  
     if not ml_url or not webhook_url:
         raise HTTPException(status_code=500, detail="ML_SERVICE_URL/ML_WEBHOOK_URL missing")
 
@@ -46,8 +46,7 @@ async def evaluation_webhook(
     db: Session = Depends(get_db),
 ):
     body = await request.json()
-    # Expected:
-    # { "session_id": 123, "overall_score": 78, "strengths": ["..."], "weaknesses": ["..."] }
+
 
     session_id = body.get("session_id")
     if not session_id:
@@ -66,3 +65,4 @@ async def evaluation_webhook(
     db.add(pr)
     db.commit()
     return {"status": "saved"}
+
